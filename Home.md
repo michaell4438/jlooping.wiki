@@ -16,5 +16,28 @@ Scripts can be defined by extending the `ScriptTemplate` class. The script templ
 
 All scripts can be added to a `ScriptRunner` object using `addScript`. While you can have two scripts of duplicate types, their `name`s cannot be the same. To run them, you can either use `runOneScript()`, `runConstantly()`, or `runConstantly(long timeout)`.
 
-**More coming soon**
+## Global Script Parameters
 
+These are some global script parameters that are passed to every script when it is called, in the `run` and `init` functions of a script. It is defined as a `ScriptParameters` object. This has a few different methods that you can use in your scripts:
+
+* `void doOneLoop()`: Do all other scripts once, and them resume here
+* `Request getRequest(Class<? extends Request> clazz)`: More below
+* `Object issueRequest(Object inputParameters, Request request)`: More below
+* `void addGlobalVariable(GlobalVariable variable)`: More below
+* `GlobalVariable getGlobalVariable(String name)`: More below
+
+### Global Variables
+
+A global variable has two main methods: `getValue` and `setValue`. They do exactly as they are named. There isn't much I can say without including a code snippet
+
+```java
+ScriptParameters.GlobalVariable<Integer> var = parameters.getGlobalVariable("counter");
+System.out.println(var.getValue());
+var.setValue(var.getValue() + 1);
+```
+
+Do note that you can use any type in a Global Variable, but you need to make sure that you know the type to avoid casting errors. The constructor takes one parameter: `name`, which is a `String` and no variables with duplicate names can exist.
+
+### Requests:
+
+**WORK IN PROGRESS**
