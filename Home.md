@@ -40,4 +40,8 @@ Do note that you can use any type in a Global Variable, but you need to make sur
 
 ### Requests:
 
-**WORK IN PROGRESS**
+Requests are ways of sharing functions between different scripts. They return and accept the `Object` type, so you can cast it to **almost** anything, but be careful when using them.
+
+To get a request based on its class, use the `getRequest` function from `ScriptParameters`.
+To issue a request, use the `issueRequest` function from `ScriptParameters`.
+To add a request, use the `addRequest` function in the `ScriptRunner`.
