@@ -45,3 +45,10 @@ Requests are ways of sharing functions between different scripts. They return an
 To get a request based on its class, use the `getRequest` function from `ScriptParameters`.
 To issue a request, use the `issueRequest` function from `ScriptParameters`.
 To add a request, use the `addRequest` function in the `ScriptRunner`.
+
+## The Conditional Script Template
+
+The `ConditionalScriptTemplate` is an extension of `ScriptTemplate`. There are a few changes:
+* `init` is the same as the regular `ScriptTemplate`.
+* Code is added to the `toRun` function.
+* the `toRun` function will only run if `shouldRun` returns 'true`.
