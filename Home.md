@@ -52,3 +52,11 @@ The `ConditionalScriptTemplate` is an extension of `ScriptTemplate`. There are a
 * `init` is the same as the regular `ScriptTemplate`.
 * Code is added to the `toRun` function.
 * the `toRun` function will only run if `shouldRun` returns 'true`.
+
+## Using classes not based off of ScriptTemplate (Only in 1.2 and above)
+
+The `ConvertToScript` acts like a regular ScriptTemplate, but you can run code from another class. To do so, just call the constructor with the following paramaters:
+ * `String name`: The name to appear in the ScriptRunner, same as any normal script's name
+ * `Object code`: This is an instance of the class that has the code you want to run
+ * `String initFunctionName`: The name of the init function. It should have no paramaters. If there is no init function that you want to add, leave it blank
+ * `String loopMethodName`: Same as above, but behaves like a normal ScriptTemplate's `run` function, but cannot be left blank. Also must have no paramaters.
