@@ -16,6 +16,8 @@ Scripts can be defined by extending the `ScriptTemplate` class. The script templ
 
 All scripts can be added to a `ScriptRunner` object using `addScript`. While you can have two scripts of duplicate types, their `name`s cannot be the same. To run them, you can either use `runOneScript()`, `runConstantly()`, or `runConstantly(long timeout)`.
 
+In version 1.1.0, support was added for `setShouldExit(boolean)` in the `ScriptRunner` class which allowed you to set whether or not the script should run the next script or break. Running using a timeout may be deprecated soon.
+
 ## Global Script Parameters
 
 These are some global script parameters that are passed to every script when it is called, in the `run` and `init` functions of a script. It is defined as a `ScriptParameters` object. This has a few different methods that you can use in your scripts:
